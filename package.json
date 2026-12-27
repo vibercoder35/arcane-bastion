@@ -1,0 +1,22 @@
+{
+  "name": "arcane-bastion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "mkdir -p node_modules/.cache/arcane-bastion && rolldown scripts/checks.ts -o node_modules/.cache/arcane-bastion/checks.mjs -f esm -p node && node node_modules/.cache/arcane-bastion/checks.mjs",
+    "sim": "mkdir -p node_modules/.cache/arcane-bastion && rolldown scripts/balance-sim.ts -o node_modules/.cache/arcane-bastion/sim.mjs -f esm -p node && node node_modules/.cache/arcane-bastion/sim.mjs",
+    "sim:progress": "mkdir -p node_modules/.cache/arcane-bastion && rolldown scripts/progression-sim.ts -o node_modules/.cache/arcane-bastion/progression.mjs -f esm -p node && node node_modules/.cache/arcane-bastion/progression.mjs",
+    "check": "npm run typecheck && npm run test && npm run sim && npm run sim:progress",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
