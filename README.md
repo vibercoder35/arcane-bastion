@@ -2,7 +2,7 @@
 
 **An idle wall-defense roguelike for the browser.** Twenty waves. One wall. An oath that outlasts the night.
 
-[Play the latest preview build](https://arcane-bastion-1xzkfr-preview.freebuff.site) — no install and no account needed.
+[Play the latest preview build](https://arcane-bastion-1xzkfr-preview.freebuff.site) (hosted on Freebuff Sites) — no install and no account needed.
 
 Arcane Bastion is a mobile-first roguelike that runs fully in the browser and installs as an offline app. You hold one bastion wall against the arcane rift. Your spells cast on their own. You pick an Oath before each run, choose a card at every level-up, and tap foes to mark them as priority targets. Every run earns Arcane Shards for permanent upgrades, so even a lost run moves you forward.
 
@@ -14,7 +14,7 @@ The game has no runtime dependencies, no backend, and no external art, audio, or
 
 ## Highlights
 
-- **30 stages, 20 waves each.** Every stage has a mini-boss at waves 5 and 15 and a stage boss at wave 20. Each stage has its own theme, weather, boss names, and boss abilities.
+- **30 stages, 20 waves each.** Every stage has a mini-boss at waves 5 and 15 and a stage boss at wave 20. Each stage has its own theme, boss names, and boss abilities. Many stages add a weather layer (rain, ash, snow, embers, or motes).
 - **6 Oaths.** Three are offered at the start of each run: Embers, Rime, Storms, Dawn, Echoes, and Wards. Each Oath grants its signature spell, a passive bonus, and makes matching boons appear more often in drafts.
 - **8 spells, 4 slots, 2 evolutions each.** Arcane Bolt, Fireball, Frost Nova, Chain Lightning, Dawn Aegis, Runic Sigil, Void Lance, and Runic Sentry. Spells level up from 1 to 5. At level 5 you pick one of two evolutions that changes how the spell plays.
 - **A draft on every level-up.** Each level-up pauses the run and offers three cards: new spells, spell upgrades, evolutions, wall boons, and utility boons. A reroll redraws all three cards.
@@ -23,7 +23,7 @@ The game has no runtime dependencies, no backend, and no external art, audio, or
 - **Endless Rift.** Clear Stage 30 to unlock it. Waves never stop. Every five cleared waves adds a rule, a new boss art, or a choice of boon. The game keeps a local top-five best list.
 - **Workshop and Ascension.** Ten permanent upgrades bought with Arcane Shards. When every upgrade is at maximum level, Ascension opens: 25 levels of permanent bonuses and a choice of one perk (ten in total) every fifth level.
 - **Six cosmetic bastion styles.** New wall stone, banners, and share-card frame. Looks never change the fight.
-- **Archive and Records.** The Archive tracks every foe, boss, rule, and spell you have met, with portraits drawn on Canvas. Records keeps career totals, win rates by Oath and spell, and your last 20 runs.
+- **Archive and Records.** The Archive tracks every foe, boss, rule, and spell you have met; foes and bosses show portraits drawn on Canvas. Records keeps career totals, win rates by Oath and spell, and your last 20 runs.
 - **Share cards.** Share a finished run as a 1080×1350 summary image, drawn on the fly. Runs and career stats can also be shared as short text.
 - **Helpful extras.** A defeat review shows which foes hurt the wall, the worst wave, and one tip for next time. A damage meter shows damage and DPS by source. Tapping an equipped spell opens a live stat sheet.
 - **Comfort settings.** Text size, high contrast, reduced effects, a battery saver with a 30 fps cap, and shape cues for enemy shots and boss warnings. Keys `1` `2` `3` pick cards in drafts and `R` rerolls.
@@ -56,7 +56,7 @@ A few tips:
 | Audio | Web Audio API; all sound effects and music are synthesized at runtime |
 | Art and assets | No external files: enemies, bosses, scenes, and archive portraits are drawn in code; PWA icons come from a zero-dependency Node script |
 | Saves | `localStorage`, versioned and sanitized on load, with JSON export and import |
-| Checks and balance | `scripts/checks.ts` (149 checks) and two headless simulators that run the real game engine |
+| Checks and balance | `scripts/checks.ts` assertion suite and two headless simulators that run the real game engine |
 | Hosting | Static `dist/` output; optional static-asset worker for Freebuff Sites (`deploy.json`, `worker/index.js`) |
 
 - The game logic in `src/game/` is plain TypeScript and never touches the DOM. The same engine runs in the browser, in the check script, and in both simulators.
@@ -67,6 +67,16 @@ A few tips:
 ## Project structure
 
 ```text
+index.html             HTML entry: PWA meta tags, favicon, app mount
+package.json           Scripts and dev dependencies
+package-lock.json      Locked dependency versions
+tsconfig.json          TypeScript compiler options
+vite.config.ts         Vite and PWA manifest/Workbox config
+deploy.json            Freebuff Sites deploy manifest
+sites.json             Freebuff Sites site id and preview URL
+README.md              This file
+docs/                  README screenshots (main menu, gameplay)
+public/                Favicon and PWA icons
 src/
   main.ts              Entry point, service worker registration, update/reload flow
   styles.css           All UI styles: layout, themes, comfort modes, breakpoints
@@ -104,16 +114,13 @@ src/
     codex-art.ts       Archive portrait painter
     icons.ts           Inline SVG icon set
     share-card.ts      1080×1350 Canvas share image renderer
-public/                Favicon and PWA icons
 scripts/
-  checks.ts            Assertion suite (149 checks)
+  checks.ts            Assertion suite
   balance-sim.ts       Seeded win-rate simulator
   progression-sim.ts   Seeded Stage 1 to Stage 30 career simulator
   sim-lib.ts           Simulator helpers: seeded RNG, presets, auto-draft
   generate-icons.mjs   Zero-dependency PWA icon generator
 worker/index.js        Static asset worker (forwards requests to env.ASSETS)
-deploy.json            Freebuff Sites deploy manifest
-vite.config.ts         Vite and PWA manifest/Workbox config
 ```
 
 ## Getting started
@@ -125,22 +132,15 @@ npm ci            # install from the lockfile
 npm run dev       # start the dev server at http://localhost:3000
 ```
 
-Build and preview the production PWA:
-
-```bash
-npm run build     # typecheck and build into dist/
-npm run preview   # serve dist/ at http://localhost:4173
-```
-
 ### Scripts
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Start the Vite dev server on port 3000 |
 | `npm run build` | Typecheck and build the production PWA into `dist/` |
-| `npm run preview` | Serve the built `dist/` folder locally on port 4173 |
+| `npm run preview` | Serve the built `dist/` folder on port 4173 |
 | `npm run typecheck` | Run the TypeScript compiler with no emit |
-| `npm run test` | Run `scripts/checks.ts` in Node (149 checks) |
+| `npm run test` | Run the assertion suite in Node |
 | `npm run sim` | Run the balance simulator: win rates by stage, Threat, and build preset |
 | `npm run sim:progress` | Run the progression simulator: fresh saves from Stage 1 to Stage 30 |
 | `npm run check` | Run typecheck, checks, and both simulators |
@@ -160,7 +160,7 @@ The check and simulator scripts are bundled with Rolldown (shipped with Vite) an
 ## Checks and balance simulators
 
 - **Checks (`npm run test`)** run 149 assertions against the engine, draft logic, save loading and migrations, run snapshots, the Archive, share cards, and UI templates.
-- **Balance simulator (`npm run sim`)** plays preset builds with seeded randomness through the real engine and prints win rates, average wave reached, and average run time for each stage, Threat, and preset. Restrict the table with `SIM_STAGES=0,1` or `SIM_THREAT=5`.
+- **Balance simulator (`npm run sim`)** plays preset builds with seeded randomness through the real engine and prints win rates, average wave reached, and average run time for each stage, Threat, and preset. Restrict the table with `SIM_STAGES=0,1` (0-based stage numbers) or `SIM_THREAT=5`.
 - **Progression simulator (`npm run sim:progress`)** plays fresh careers from Stage 1 to Stage 30 with the real Workshop costs and a fixed spending policy, then reports attempts, upgrade levels, and Shards per stage. Set the number of careers with `PROGRESS_CAREERS=10`.
 
 ## Deployment
@@ -172,7 +172,7 @@ This repository also includes a manifest for Freebuff Sites:
 - `deploy.json` sets `worker/index.js` as the entry point, `dist` as the assets directory, and `spa: true`.
 - `worker/index.js` only forwards each request to `env.ASSETS.fetch(request)`.
 
-A preview build is published at [arcane-bastion-1xzkfr-preview.freebuff.site](https://arcane-bastion-1xzkfr-preview.freebuff.site).
+A preview build is published on Freebuff Sites, at the link at the top of this file and in the repository homepage.
 
 ## License
 
